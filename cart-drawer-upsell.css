@@ -1,0 +1,46 @@
+.cart-drawer-upsell__title {
+    margin-bottom: 15px;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+.upsell-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  width: 100%;
+}
+.upsell-add-to-cart {
+  width: auto;
+  padding: 0 8px;
+}
+.cart-drawer-upsell .upsell-card img {
+  width: 100%;
+}
+.cart-drawer-upsell .common-class {
+  display: none;
+}
+
+.cart-drawer-upsell .product-card-wrapper .card {
+  flex-direction: row;
+  gap: 10px;
+}
+
+.cart-drawer-upsell .card--standard > .card__content {
+  padding: 1rem;
+}
+.cart-drawer-upsell .card--standard > .card__content .card__information {
+  padding: 0;
+}
+.cart-drawer-upsell .card__heading a:after{
+    content:unset;
+}
+.cart-drawer-upsell .card__heading{
+        margin-bottom: 5px;
+}
+.cart-drawer-upsell {
+    padding-bottom: 10px;
+}
+.cart-drawer-upsell .card--standard>.card__content{
+    display: block;
+}
