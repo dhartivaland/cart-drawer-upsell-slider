@@ -1,0 +1,55 @@
+ <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+{% assign upsell_collection = collections[settings.cart_drawer_collection_drawer] %}
+
+{% if upsell_collection != blank and upsell_collection.products_count > 0 %}
+  <div class="cart-drawer-upsell">
+    {% if settings.cart_drawer_heading != blank %}
+      <h3 class="cart-drawer-upsell__title">
+        {{ settings.cart_drawer_heading }}
+      </h3>
+    {% endif %}
+
+    <div class="swiper cartDrawerUpsell--{{section.id }}">
+      <div class="swiper-wrapper">
+        {% for product in upsell_collection.products limit: 10 %}
+          <div class="swiper-slide">
+            {% render 'card-product',
+              card_product: product,
+              show_secondary_image: true,
+              show_vendor: false,
+              show_rating: false,
+              quick_add: 'standard'
+            %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  function initCartDrawerUpsell() {
+    const slider = document.querySelector('.cartDrawerUpsell--{{section.id }}');
+
+    if (!slider || slider.classList.contains('swiper-initialized')) return;
+
+    new Swiper(slider, {
+      slidesPerView: 1.3,
+      spaceBetween: 12,
+      breakpoints: {
+        0: {
+          slidesPerView: 1,
+        },
+        767: {
+          slidesPerView: 1.3,
+        },
+      },
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initCartDrawerUpsell);
+
+  document.addEventListener('cart:updated', initCartDrawerUpsell);
+</script>
